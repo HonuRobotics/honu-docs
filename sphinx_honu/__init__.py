@@ -5,7 +5,8 @@ extension applies the stock sphinx_rtd_theme configured exactly as
 docs.ros.org (ros2/ros2_documentation) runs it, adds the Honu brand skin,
 the version flyout and the GitHub edit link, and wires MyST so pages are
 written in Markdown, with mermaid for diagrams in either a ```{mermaid}
-directive or a plain ```mermaid fence.
+directive or a plain ```mermaid fence. It also loads sphinx_reredirects,
+so a consumer that moves a page lists the old path in ``redirects``.
 
 Only settings the consumer left untouched are filled in, so any value set
 explicitly in a consumer conf.py wins.
@@ -21,7 +22,7 @@ Environment contract (set by the reusable deploy workflow):
 import os
 from pathlib import Path
 
-__version__ = '0.2.1'
+__version__ = '0.3.0'
 
 _HERE = Path(__file__).resolve().parent
 
@@ -96,6 +97,9 @@ def setup(app):
     # Diagrams as text: mermaid blocks render client side, so pages stay
     # editable and the build needs no graphviz.
     app.setup_extension('sphinxcontrib.mermaid')
+    # A page that moves, within the site or to another site, leaves a
+    # redirect behind: the consumer lists old paths in ``redirects``.
+    app.setup_extension('sphinx_reredirects')
     app.add_config_value('honu_github', None, 'html')
     app.add_config_value('honu_docs_dir', 'docs', 'html')
     app.connect('config-inited', _config_inited)

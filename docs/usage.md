@@ -21,7 +21,7 @@ extension defaults.
 ## 2. `docs/requirements.txt`
 
 ```text
-sphinx-honu @ git+https://github.com/HonuRobotics/honu-docs@v0.2.1
+sphinx-honu @ git+https://github.com/HonuRobotics/honu-docs@v0.3.0
 ```
 
 Pin a release tag. Rebuilding an old distribution branch keeps the exact
@@ -39,7 +39,7 @@ on:
 
 jobs:
   docs:
-    uses: HonuRobotics/honu-docs/.github/workflows/docs.yml@v0.2.1
+    uses: HonuRobotics/honu-docs/.github/workflows/docs.yml@v0.3.0
     permissions:
       contents: write
     with:
@@ -73,3 +73,17 @@ pip install -r docs/requirements.txt
 sphinx-build -W docs _build/html
 python3 -m http.server -d _build/html
 ```
+
+## Moving a page
+
+When a page moves, list its old path in `redirects` in `conf.py`, so published links keep working. The key is the old page, without its extension; the value is where it went, either relative to the old page or as a full URL for a page that moved to another site:
+
+```python
+redirects = {
+    'how-to/faq': '../guides/troubleshooting.html',
+    'quickstarts/setup':
+        'https://honurobotics.github.io/gz-maritime/lyrical/get-started/setup.html',
+}
+```
+
+Each entry writes a small HTML file at the old path that forwards the reader. This is [sphinx-reredirects](https://documatt.com/sphinx-reredirects/), loaded by the extension; its other options work unchanged. A full URL names the distribution, so set it per distribution branch.

@@ -78,6 +78,14 @@ def test_plain_mermaid_fence_renders(site):
         'plain ```mermaid fence was rendered as a code block')
 
 
+def test_redirects_for_moved_pages(site):
+    within = (site / 'old-usage.html').read_text()
+    assert 'url=usage.html' in within, 'same site redirect missing'
+    across = (site / 'moved' / 'elsewhere.html').read_text()
+    assert ('url=https://honurobotics.github.io/other/lyrical/page.html'
+            in across), 'cross site redirect missing'
+
+
 def test_local_build_defaults(tmp_path):
     out = build(tmp_path, {'DOCS_VERSION': '', 'DOCS_BASEURL': '',
                            'DOCS_VERSIONS': ''})
